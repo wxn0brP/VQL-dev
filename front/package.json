@@ -16,7 +16,7 @@
         "typescript": "^7"
     },
     "dependencies": {
-        "@wxn0brp/flanker-editor": "0.0.1",
+        "@wxn0brp/flanker-editor": "0.0.2",
         "@wxn0brp/db-client": "^0.130.0",
         "@wxn0brp/flanker-ui": "^0.6.0",
         "@wxn0brp/vql-client": "^0.3.1"
