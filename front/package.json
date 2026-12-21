@@ -12,7 +12,7 @@
     "devDependencies": {
         "esbuild": "^0.28",
         "esbuild-style-plugin": "^1.6.3",
-        "sass": "^1.108.2",
+        "sass": "^2.0.0",
         "typescript": "^7"
     },
     "dependencies": {
