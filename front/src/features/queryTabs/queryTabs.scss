@@ -1,0 +1,35 @@
+#query-tabs {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 2px;
+	min-height: 28px;
+	padding: 2px 4px;
+	overflow-x: auto;
+	background: var(--border);
+	color: var(--txt);
+	font-size: 12px;
+}
+
+.qt-tab {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 6px;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.qt-tab.active {
+	background: var(--back);
+}
+
+.qt-close,
+.qt-add {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	font-size: 12px;
+}

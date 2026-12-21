@@ -1,0 +1,49 @@
+#command-palette {
+	position: fixed;
+	top: 15vh;
+	left: 50%;
+	z-index: 100;
+	display: none;
+	width: min(520px, 90vw);
+	transform: translateX(-50%);
+	border: 1px solid var(--accent);
+	background: var(--back);
+	color: var(--txt);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 50%);
+}
+
+#command-palette.active {
+	display: block;
+}
+
+.cp-input {
+	width: 100%;
+	padding: 10px;
+	border: 0;
+	border-bottom: 1px solid var(--border);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	outline: none;
+}
+
+.cp-list {
+	max-height: 320px;
+	overflow: auto;
+}
+
+.cp-item {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+.cp-item.active {
+	background: var(--border);
+}
+
+.cp-item span {
+	opacity: 0.6;
+	font-size: 0.85em;
+}

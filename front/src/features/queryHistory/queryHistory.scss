@@ -1,4 +1,28 @@
+.query-history-search {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid var(--border);
+    background: var(--back);
+    color: var(--txt);
+    font: inherit;
+}
+
 #query-history {
+    .qh-bookmark {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--accent);
+    }
+
+    .qh-bookmark-del {
+        border: 0;
+        background: transparent;
+        color: var(--txt);
+        cursor: pointer;
+    }
+
     .query-history-item {
         padding: 5px;
         cursor: pointer;

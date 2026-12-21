@@ -1,0 +1,25 @@
+.qi-box {
+	margin-top: 10px;
+	border: 1px solid var(--border);
+	padding: 6px;
+	font-size: 0.9em;
+}
+
+.qi-box summary {
+	cursor: pointer;
+}
+
+.qi-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.qi-grid pre {
+	max-height: 260px;
+	overflow: auto;
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+}

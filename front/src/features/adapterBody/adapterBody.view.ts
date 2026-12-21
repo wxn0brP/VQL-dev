@@ -24,7 +24,7 @@ class AdapterBodyView implements UiComponent {
 }
 
 function setUpResize() {
-	const editor = qs("#editor");
+	const editor = qs("#editor-column");
 	const resize = qs("#resize");
 
 	let isResizing = false;

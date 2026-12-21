@@ -1,4 +1,4 @@
-import { setTsCollectionList } from "#features/monaco/monaco.types";
+import { setTsCollectionList } from "#features/editor/types";
 import { apiService } from "#services";
 import { $store } from "#store";
 import { mountView } from "@wxn0brp/flanker-ui";

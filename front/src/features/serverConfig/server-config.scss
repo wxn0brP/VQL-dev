@@ -1,3 +1,26 @@
+.server-config-profiles {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+
+    select {
+        flex: 1;
+        padding: 4px;
+        background: var(--back);
+        color: var(--txt);
+        border: 1px solid var(--border);
+    }
+
+    button {
+        padding: 4px 8px;
+        border: 1px solid var(--accent);
+        background: transparent;
+        color: var(--txt);
+        cursor: pointer;
+    }
+}
+
 #server-config-overlay {
     display: none;
     position: fixed;

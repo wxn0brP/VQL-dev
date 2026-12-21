@@ -11,6 +11,47 @@
     margin-top: 5px;
 }
 
+.result-actions,
+.result-pages {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+
+    button {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--txt);
+        cursor: pointer;
+        font-size: 0.85em;
+        padding: 3px 6px;
+
+        &:hover:not(:disabled) {
+            border-color: var(--accent);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    summary {
+        cursor: pointer;
+        font-size: 0.85em;
+    }
+
+    label {
+        display: block;
+        font-size: 0.85em;
+    }
+}
+
+.result-pages {
+    margin-top: 8px;
+}
+
 #adapter-result {
     margin-top: 20px;
     padding: 2px;
@@ -32,8 +73,16 @@
         }
 
         th {
-            background-color: var(--accent);
-            color: var(--back);
+            background-color: var(--border);
+            color: var(--txt);
+        }
+
+        .ra-delete {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--txt);
+            cursor: pointer;
+            padding: 0 4px;
         }
 
         pre {

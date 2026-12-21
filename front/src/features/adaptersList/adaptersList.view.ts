@@ -1,4 +1,4 @@
-import { setDbList } from "#features/monaco/monaco.types";
+import { setDbList } from "#features/editor/types";
 import { apiService } from "#services";
 import { $store } from "#store";
 import { UiComponent } from "@wxn0brp/flanker-ui";

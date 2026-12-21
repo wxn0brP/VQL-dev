@@ -12,14 +12,13 @@
     "devDependencies": {
         "esbuild": "^0.28",
         "esbuild-style-plugin": "^1.6.3",
-        "monaco-editor": "^0.52.0",
-        "monaco-types": "^0.1.2",
         "sass": "^1.108.2",
         "typescript": "^7"
     },
     "dependencies": {
+        "@wxn0brp/flanker-editor": "0.0.1",
         "@wxn0brp/db-client": "^0.130.0",
-        "@wxn0brp/flanker-ui": "^0.5.4",
+        "@wxn0brp/flanker-ui": "^0.6.0",
         "@wxn0brp/vql-client": "^0.3.1"
     }
 }

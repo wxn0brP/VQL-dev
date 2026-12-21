@@ -1,0 +1,154 @@
+#editor-column {
+    --w: 400px;
+    min-width: var(--w);
+    max-width: var(--w);
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#editor {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+#editor > .flanker-editor {
+    box-sizing: border-box;
+    padding-bottom: 70px;
+}
+
+#editor.drag-over {
+    outline: 2px dashed var(--accent);
+    outline-offset: -4px;
+}
+
+#editor-buttons {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 30;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: var(--border);
+
+    font-size: medium;
+    display: flex;
+    gap: 0.5rem;
+
+    button {
+        border: 1px solid var(--accent);
+        background: var(--back);
+        cursor: pointer;
+        color: var(--txt);
+        padding: 5px 8px;
+        border-radius: 5px;
+    }
+
+    #eb-run {
+        border-color: #ee00ca;
+    }
+
+    #eb-convert {
+        border-color: #a78bfa;
+    }
+
+    #eb-format {
+        border-color: #4ec9b0;
+    }
+}
+
+#editor-types {
+    position: fixed;
+    right: 15px;
+    bottom: 88px;
+    z-index: 20;
+    display: none;
+    width: 280px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: var(--back);
+    color: var(--txt);
+
+    &.open {
+        display: block;
+    }
+
+    .et-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        button {
+            border: 0;
+            background: transparent;
+            color: var(--txt);
+            cursor: pointer;
+        }
+    }
+
+    .et-hint {
+        margin: 8px 0;
+        opacity: 0.75;
+        font-size: 0.85em;
+    }
+
+    .et-file {
+        width: 100%;
+        font-size: 0.85em;
+    }
+
+    .et-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+
+        button {
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--txt);
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+    }
+
+    .et-preview {
+        width: 100%;
+        height: 140px;
+        margin-top: 8px;
+        background: var(--back);
+        color: var(--txt);
+        font-size: 0.8em;
+    }
+
+    .et-list {
+        margin-top: 8px;
+    }
+
+    .et-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0;
+        font-size: 0.9em;
+
+        button {
+            border: 0;
+            background: transparent;
+            color: var(--txt);
+            cursor: pointer;
+            text-align: left;
+        }
+    }
+
+    .et-empty {
+        opacity: 0.7;
+        font-size: 0.85em;
+    }
+}

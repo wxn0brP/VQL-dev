@@ -2,20 +2,17 @@ import { adapterResultView } from "#features/adapterBody/adapterResult.view";
 import { apiService } from "#services";
 import { $store } from "#store";
 import { parseVQLS } from "@wxn0brp/vql/cpu/string/index";
-import { editor, monaco } from "./create";
-import "./monaco.scss";
+import { editor } from "./create";
+
+editor.addCommand("ctrl+enter", () => VQL_run());
+editor.addCommand("cmd+enter", () => VQL_run());
 
 export function getQueryRaw() {
 	return editor.getValue();
 }
 
-editor.addCommand(
-	monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, // Ctrl+Enter
-	() => VQL_run(),
-);
-
-export function getQuery(silent = false) {
-	let code = getQueryRaw();
+export function getQuery(silent = false, source = getQueryRaw()) {
+	let code = source;
 
 	const start = code.indexOf("=");
 	if (start === -1) {
@@ -40,19 +37,43 @@ export function getQuery(silent = false) {
 	}
 }
 
-export async function VQL_run() {
-	const query = getQuery();
-	if (!query || Object.keys(query).length === 0) return;
+export async function VQL_runSelection() {
+	const selected = editor.getSelection().trim();
+	if (!selected) return;
+	await runQuery(getQuery(false, `q = ${selected};;`));
+}
 
+export async function VQL_run() {
+	await runQuery(getQuery());
+}
+
+async function runQuery(query: any) {
+	if (!query || Object.keys(query).length === 0) return;
+	const started = Date.now();
 	const jsonQuery = JSON.stringify(query);
 	let history = $store.history.get();
 	history = history.filter(q => q !== jsonQuery);
 	history.push(jsonQuery);
 	$store.history.set(history);
 
-	console.log(query);
-	const result = await apiService.fetchVQL(query);
-	console.log(result);
+	let result: any;
+	try {
+		const response = await apiService.fetchVQL(query);
+		result = response;
+		$store.lastQuery.set({
+			request: query,
+			response,
+			time: Date.now() - started,
+		});
+	} catch (error: any) {
+		$store.lastQuery.set({
+			request: query,
+			response: null,
+			time: Date.now() - started,
+			error: error?.message ?? String(error),
+		});
+		throw error;
+	}
 
 	if (query?.d?.find || query?.d?.findOne || query?.d?.f) {
 		const op = query.d.find ?? query.d.findOne ?? query.d.f;
@@ -126,4 +147,5 @@ export function VQL_parse() {
 qs("#eb-run").on("click", VQL_run);
 qs("#eb-reset").on("click", () => VQL_reset());
 qs("#eb-convert").on("click", VQL_parse);
+qs("#eb-format").on("click", () => editor.format());
 VQL_reset(false);

@@ -2,24 +2,6 @@ import esbuild from "esbuild";
 import stylePlugin from "esbuild-style-plugin";
 import { copyFileSync } from "fs";
 
-const workerEntryPoints = [
-    "vs/language/json/json.worker.js",
-    "vs/language/css/css.worker.js",
-    "vs/language/html/html.worker.js",
-    "vs/language/typescript/ts.worker.js",
-    "vs/language/typescript/ts.worker.js",
-    "vs/editor/editor.worker.js"
-];
-
-esbuild.build({
-    entryPoints: workerEntryPoints.map((entry) => `node_modules/monaco-editor/esm/${entry}`),
-    bundle: true,
-    format: "iife",
-    outbase: "node_modules/monaco-editor/esm/",
-    outdir: "dist",
-    splitting: false,
-});
-
 esbuild.build({
     entryPoints: [
         "src/index.ts",
@@ -51,4 +33,5 @@ esbuild.build({
     }
 }).catch(() => process.exit(1)).then(() => {
     copyFileSync("./node_modules/@wxn0brp/vql-client/dist/vql.d.ts", "./dist/vql.d.ts");
+    copyFileSync("./node_modules/@wxn0brp/flanker-editor/dist/ts.worker.js", "./dist/ts.worker.js");
 });
